@@ -1,0 +1,512 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лира ночи</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: #efd2b0;
+  background: radial-gradient(ellipse, #421321, #10090f 75%);
+  font-family: Georgia, serif;
+  text-align: center;
+  min-height: 100dvh;
+}
+h1 {
+  font-size: 32px;
+  font-weight: normal;
+  letter-spacing: 3px;
+  margin: 12px;
+}
+.subtitle {
+  color: #bd929d;
+  font-size: 13px;
+}
+.lyre {
+  position: relative;
+  width: min(96vw, 950px);
+  height: clamp(240px, 52dvh, 480px);
+  margin: 8px auto;
+  touch-action: none;
+  user-select: none;
+}
+.frame {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.strings {
+  position: absolute;
+  inset: 14% 12% 15%;
+  display: flex;
+  touch-action: none;
+}
+.string {
+  position: relative;
+  flex: 1;
+  cursor: pointer;
+  touch-action: none;
+}
+.wire {
+  position: absolute;
+  top: 0;
+  bottom: 12%;
+  left: 50%;
+  width: 3px;
+  border-radius: 5px;
+  background: linear-gradient(#e9b879, #fff1d2, #bd7350);
+  box-shadow: 0 0 10px #ec947e;
+  pointer-events: none;
+}
+.string.active {
+  background: radial-gradient(ellipse, #e7285340, transparent 70%);
+}
+.string.active .wire {
+  background: #fff;
+  box-shadow: 0 0 12px #fff, 0 0 28px #ff275e;
+  animation: vibrate .07s infinite alternate;
+}
+@keyframes vibrate {
+  from { transform: translateX(-3px); }
+  to { transform: translateX(3px); }
+}
+.note {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  font-size: 19px;
+  pointer-events: none;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+}
+button, select {
+  color: #efd2b0;
+  background: linear-gradient(#491c2c, #201018);
+  border: 1px solid #9c745b;
+  border-radius: 20px;
+  padding: 10px 15px;
+  font: inherit;
+  cursor: pointer;
+}
+button:disabled { opacity: .4; }
+button.selected {
+  border-color: #ff859c;
+  box-shadow: 0 0 12px #b72b51;
+}
+input { accent-color: #b94a65; }
+#status {
+  min-height: 24px;
+  font-size: 14px;
+  color: #e4a5b6;
+}
+.roses {
+  font-size: 25px;
+  letter-spacing: 12px;
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  h1 { font-size: 23px; margin: 4px; }
+  .subtitle, .roses { display: none; }
+  .lyre { height: 60dvh; margin: 0 auto; }
+  button, select { padding: 6px 12px; }
+  .controls { padding: 3px; }
+}
+</style>
+</head>
+<body>
+
+<h1>☾ Лира ночи ☽</h1>
+<div class="subtitle">Музыка твоих пальцев</div>
+
+<div class="lyre" id="lyre">
+
+<svg class="frame" viewBox="0 0 800 440"
+     preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="silver">
+      <stop offset="0" stop-color="#65505b"/>
+      <stop offset=".25" stop-color="#f6e5d6"/>
+      <stop offset=".5" stop-color="#84717c"/>
+      <stop offset=".75" stop-color="#e1c4ad"/>
+      <stop offset="1" stop-color="#58424d"/>
+    </linearGradient>
+    <radialGradient id="ruby">
+      <stop offset="0" stop-color="#ff9ab6"/>
+      <stop offset=".4" stop-color="#c8204c"/>
+      <stop offset="1" stop-color="#43091c"/>
+    </radialGradient>
+    <radialGradient id="night">
+      <stop offset="0" stop-color="#551527"/>
+      <stop offset="1" stop-color="#100910"/>
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="400" cy="220" rx="340" ry="190"
+           fill="url(#night)" opacity=".8"/>
+
+  <g fill="#eac3b0" opacity=".55">
+    <circle cx="200" cy="90" r="2"/>
+    <circle cx="320" cy="170" r="2"/>
+    <circle cx="490" cy="110" r="2"/>
+    <circle cx="580" cy="230" r="2"/>
+    <circle cx="240" cy="280" r="2"/>
+    <circle cx="440" cy="290" r="2"/>
+  </g>
+
+  <g fill="none" stroke="url(#silver)"
+     stroke-linecap="round">
+    <path d="M135 40 Q35 5 65 130
+             Q5 250 100 345
+             Q200 425 400 405
+             Q600 425 700 345
+             Q795 250 735 130
+             Q765 5 665 40"
+          stroke-width="24"/>
+    <path d="M135 40 Q260 95 400 35
+             Q540 95 665 40"
+          stroke-width="17"/>
+    <path d="M90 140 Q160 170 95 235
+             Q160 280 140 330
+             Q240 375 280 380"
+          stroke-width="6"/>
+    <path d="M710 140 Q640 170 705 235
+             Q640 280 660 330
+             Q560 375 520 380"
+          stroke-width="6"/>
+    <path d="M280 380 Q340 320 400 385
+             Q460 320 520 380"
+          stroke-width="8"/>
+  </g>
+
+  <g fill="url(#ruby)" stroke="#dfbc9e" stroke-width="3">
+    <path d="M400 365 L423 395 L400 425 L377 395 Z"/>
+    <path d="M85 105 L97 125 L85 145 L73 125 Z"/>
+    <path d="M715 105 L727 125 L715 145 L703 125 Z"/>
+  </g>
+
+  <path d="M408 7 A24 24 0 1 0 423 45
+           A21 21 0 0 1 408 7"
+        fill="#f3d7a4"/>
+  <text x="95" y="350" font-size="48">🌹</text>
+  <text x="650" y="350" font-size="48">🌹</text>
+</svg>
+
+<div class="strings" id="strings">
+  <div class="string" data-note="0">
+    <div class="wire"></div><div class="note">До</div>
+  </div>
+  <div class="string" data-note="1">
+    <div class="wire"></div><div class="note">Ре</div>
+  </div>
+  <div class="string" data-note="2">
+    <div class="wire"></div><div class="note">Ми</div>
+  </div>
+  <div class="string" data-note="3">
+    <div class="wire"></div><div class="note">Соль</div>
+  </div>
+  <div class="string" data-note="4">
+    <div class="wire"></div><div class="note">Ля</div>
+  </div>
+</div>
+</div>
+
+<div class="controls">
+  <select id="tone" aria-label="Звучание">
+    <option value="classic">Классика</option>
+    <option value="echo">Эхо</option>
+    <option value="night">Ночь</option>
+    <option value="crystal">Кристалл</option>
+  </select>
+  <label>Громкость
+    <input id="volume" type="range"
+           min="0" max="1" step=".05" value=".6">
+  </label>
+  <button id="practice">4–5 пальцы</button>
+</div>
+
+<div class="controls">
+  <button id="record">● Запись</button>
+  <button id="stop" disabled>■ Стоп</button>
+  <button id="play" disabled>▶ Слушать</button>
+  <button id="save" disabled>↓ WAV</button>
+</div>
+
+<div id="status">Коснись струны</div>
+<div class="roses">🌹 ☾ 🌹</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const strings = [...document.querySelectorAll('.string')];
+const frequencies = [261.63, 293.66, 329.63, 392, 440];
+const names = ['До','Ре','Ми','Соль','Ля'];
+
+let audio, master;
+let recording = false;
+let playing = false;
+let practice = false;
+let melody = [];
+let started = 0;
+let timers = [];
+const touches = new Map();
+
+function initAudio() {
+  if (!audio) {
+    audio = new (window.AudioContext ||
+                 window.webkitAudioContext)();
+    master = audio.createGain();
+    master.gain.value = Number($('volume').value);
+    master.connect(audio.destination);
+  }
+  if (audio.state === 'suspended') audio.resume();
+}
+
+function synth(ctx, destination, note, time, tone, volume) {
+  const settings = {
+    classic: { ratios:[1,2,3], levels:[1,.3,.12], decay:1.6 },
+    echo: { ratios:[1,2,3], levels:[1,.25,.1], decay:2.1 },
+    night: { ratios:[.5,1,2], levels:[.5,1,.12], decay:2.5 },
+    crystal: { ratios:[1,2.01,4.2], levels:[1,.4,.18], decay:2 }
+  };
+  const s = settings[tone] || settings.classic;
+  const output = ctx.createGain();
+  output.gain.value = volume * .17;
+  output.connect(destination);
+
+  s.ratios.forEach((ratio, i) => {
+    const oscillator = ctx.createOscillator();
+    const envelope = ctx.createGain();
+    oscillator.type = 'sine';
+    oscillator.frequency.value = frequencies[note] * ratio;
+    envelope.gain.setValueAtTime(.0001, time);
+    envelope.gain.exponentialRampToValueAtTime(
+      s.levels[i], time + .009
+    );
+    envelope.gain.exponentialRampToValueAtTime(
+      .0001, time + s.decay / (1 + i * .35)
+    );
+    oscillator.connect(envelope);
+    envelope.connect(output);
+    oscillator.start(time);
+    oscillator.stop(time + s.decay + .1);
+  });
+
+  if (tone === 'echo') {
+    const delay = ctx.createDelay();
+    const gain = ctx.createGain();
+    delay.delayTime.value = .28;
+    gain.gain.value = .35;
+    output.connect(delay);
+    delay.connect(gain);
+    gain.connect(destination);
+  }
+}
+
+function flash(note) {
+  strings[note].classList.add('active');
+  clearTimeout(timers[note]);
+  timers[note] = setTimeout(() => {
+    strings[note].classList.remove('active');
+  }, 320);
+}
+
+function strike(note) {
+  initAudio();
+  const tone = $('tone').value;
+  synth(audio, master, note, audio.currentTime, tone, 1);
+  flash(note);
+
+  $('status').textContent =
+    (recording ? '● Запись · ' : '') + names[note];
+
+  if (recording) {
+    melody.push({
+      note,
+      tone,
+      time: (performance.now() - started) / 1000,
+      volume: Number($('volume').value)
+    });
+  }
+}
+
+function findNote(x, y) {
+  const r = $('strings').getBoundingClientRect();
+  if (x < r.left || x >= r.right ||
+      y < r.top || y > r.bottom) return -1;
+  return Math.min(4, Math.floor((x-r.left)/r.width*5));
+}
+
+$('strings').addEventListener('pointerdown', e => {
+  e.preventDefault();
+  const note = findNote(e.clientX, e.clientY);
+  if (note < 0) return;
+  $('strings').setPointerCapture(e.pointerId);
+  touches.set(e.pointerId, note);
+  strike(note);
+});
+
+$('strings').addEventListener('pointermove', e => {
+  if (!touches.has(e.pointerId)) return;
+  const note = findNote(e.clientX, e.clientY);
+  const old = touches.get(e.pointerId);
+  if (note === old) return;
+
+  if (note >= 0) {
+    if (old >= 0) {
+      const step = note > old ? 1 : -1;
+      for (let i = old + step; ; i += step) {
+        strike(i);
+        if (i === note) break;
+      }
+    } else strike(note);
+  }
+  touches.set(e.pointerId, note);
+});
+
+['pointerup','pointercancel','lostpointercapture']
+.forEach(event => {
+  $('strings').addEventListener(event, e => {
+    touches.delete(e.pointerId);
+  });
+});
+
+$('volume').oninput = () => {
+  if (master) master.gain.value = Number($('volume').value);
+};
+
+$('practice').onclick = () => {
+  practice = !practice;
+  $('practice').classList.toggle('selected', practice);
+  strings.forEach((s,i) => {
+    s.style.opacity = practice && i < 3 ? '.3' : '1';
+  });
+  $('status').textContent = practice
+    ? 'Перебирай Соль и Ля безымянным пальцем и мизинцем'
+    : 'Свободная игра';
+};
+
+$('record').onclick = () => {
+  initAudio();
+  melody = [];
+  recording = true;
+  started = performance.now();
+  $('record').disabled = true;
+  $('stop').disabled = false;
+  $('play').disabled = true;
+  $('save').disabled = true;
+  $('record').classList.add('selected');
+  $('status').textContent = '● Запись началась';
+};
+
+$('stop').onclick = () => {
+  recording = false;
+  $('record').disabled = false;
+  $('stop').disabled = true;
+  $('play').disabled = !melody.length;
+  $('save').disabled = !melody.length;
+  $('record').classList.remove('selected');
+  $('status').textContent = 'Записано нот: ' + melody.length;
+  try {
+    localStorage.setItem('nightLyreMelody', JSON.stringify(melody));
+  } catch(e) {}
+};
+
+$('play').onclick = () => {
+  if (!melody.length || playing) return;
+  initAudio();
+  playing = true;
+  $('play').disabled = true;
+  $('record').disabled = true;
+  $('status').textContent = 'Звучит твоя мелодия…';
+  const base = audio.currentTime + .1;
+  melody.forEach(m => {
+    synth(audio, master, m.note, base + m.time, m.tone, 1);
+    setTimeout(() => flash(m.note), (m.time + .1)*1000);
+  });
+  setTimeout(() => {
+    playing = false;
+    $('play').disabled = false;
+    $('record').disabled = false;
+    $('status').textContent = 'Мелодия завершена';
+  }, (melody[melody.length-1].time + 3)*1000);
+};
+
+function wav(buffer) {
+  const samples = buffer.getChannelData(0);
+  const bytes = new ArrayBuffer(44 + samples.length*2);
+  const view = new DataView(bytes);
+  const write = (p,s) => {
+    for(let i=0;i<s.length;i++)
+      view.setUint8(p+i,s.charCodeAt(i));
+  };
+  write(0,'RIFF');
+  view.setUint32(4,36+samples.length*2,true);
+  write(8,'WAVE');
+  write(12,'fmt ');
+  view.setUint32(16,16,true);
+  view.setUint16(20,1,true);
+  view.setUint16(22,1,true);
+  view.setUint32(24,buffer.sampleRate,true);
+  view.setUint32(28,buffer.sampleRate*2,true);
+  view.setUint16(32,2,true);
+  view.setUint16(34,16,true);
+  write(36,'data');
+  view.setUint32(40,samples.length*2,true);
+  for(let i=0;i<samples.length;i++){
+    const s = Math.max(-1,Math.min(1,samples[i]));
+    view.setInt16(44+i*2,s<0?s*32768:s*32767,true);
+  }
+  return new Blob([bytes],{type:'audio/wav'});
+}
+
+$('save').onclick = async () => {
+  if (!melody.length) return;
+  $('save').disabled = true;
+  $('status').textContent = 'Создаётся аудиофайл…';
+  try {
+    const rate = 44100;
+    const duration = melody[melody.length-1].time + 3;
+    const offline = new OfflineAudioContext(
+      1, Math.ceil(rate*duration), rate
+    );
+    melody.forEach(m => {
+      synth(offline, offline.destination,
+            m.note, m.time, m.tone, m.volume);
+    });
+    const buffer = await offline.startRendering();
+    const url = URL.createObjectURL(wav(buffer));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Лира-ночи.wav';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+    $('status').textContent = 'Мелодия подготовлена к скачиванию';
+  } catch(e) {
+    $('status').textContent = 'Не удалось создать WAV';
+  }
+  $('save').disabled = false;
+};
+
+try {
+  const saved = JSON.parse(
+    localStorage.getItem('nightLyreMelody') || '[]'
+  );
+  if (Array.isArray(saved) && saved.length) {
+    melody = saved;
+    $('play').disabled = false;
+    $('save').disabled = false;
+  }
+} catch(e) {}
+</script>
+</body>
+</html>
